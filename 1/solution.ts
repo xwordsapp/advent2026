@@ -4,16 +4,13 @@ import path from 'path';
 const file = fs.readFileSync(path.join(__dirname, "data.txt"), "utf-8");
 const numbers = file.split('\n').filter(x => x.trim() !== '').map(x => Number(x));
 
-const counts: Map<number, number> = new Map();
-
-for (const x of numbers) {
-  const currentCount = counts.get(x);
+const counts = numbers.reduce((a, b) => {
+  const currentCount = a.get(b);
   if (!currentCount) {
-    counts.set(x, 1);
-    continue;
+    return a.set(b, 1);
   }
-  counts.set(x, currentCount + 1);
-}
+  return a.set(b, currentCount + 1);
+}, new Map<number, number>())
 
 function answer(part: 1 | 2) {
   const sortedEntries = counts.entries().toArray().sort(([, a], [, b]) => {
