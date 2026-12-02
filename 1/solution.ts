@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import path from 'path';
+import path from 'node:path';
 
 const file = fs.readFileSync(path.join(__dirname, "data.txt"), "utf-8");
 const numbers = file.split('\n').filter(x => x.trim() !== '').map(x => Number(x));
