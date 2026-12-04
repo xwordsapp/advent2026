@@ -76,3 +76,4 @@ function part1(input: string): number {
 }
 
 console.log('part1:', part1(input));
+console.log('part2:', getMinInstructions(input.split('\n').join('')));
