@@ -1,31 +1,11 @@
-import assert from "node:assert";
 import fs from 'node:fs';
 import path from 'node:path';
 
 const input = fs.readFileSync(path.join(__dirname, "data.txt"), "utf-8").trim();
 
-const barcodes = input.split('\n');
-
-const barcodeChars = ['r', 'o', 'y', 'b', 'g', 'v'] as const;
-type BarcodeChar = typeof barcodeChars[number];
-
-type Barcode = BarcodeChar[];
-type DamagedBarcode = (BarcodeChar | '?')[];
-
-function barcodeMatch(damagedBarcode: DamagedBarcode, barcode: Barcode) {
-  let match = true;
-  barcode.forEach((c, i) => {
-    if (damagedBarcode[i] !== '?' && damagedBarcode[i] !== c) {
-      match = false;
-      return;
-    }
-  });
-  return match;
-}
-
-function minInstructions(damagedBarcode: DamagedBarcode) {
+function minInstructions(damagedBarcode: string[]) {
   let minBarcode;
-  for (let i = 1; i <= damagedBarcode.length; i++) {
+  outer: for (let i = 1; i <= damagedBarcode.length; i++) {
     const slice = damagedBarcode.slice(0, i);
 
     let matching = true;
@@ -39,15 +19,8 @@ function minInstructions(damagedBarcode: DamagedBarcode) {
           slice[k] = damagedBarcode[j + k]
           continue;
         }
-        if (damagedBarcode[k + j] === '?') {
-          console.log()
-          continue;
-        }
         matching = false;
-        break;
-      }
-      if (matching === false) {
-        break;
+        continue outer;
       }
     }
     if (matching === true) {
@@ -59,7 +32,7 @@ function minInstructions(damagedBarcode: DamagedBarcode) {
 }
 
 function getMinInstructions(inputBarcode: string): number {
-  const damagedBarcode = inputBarcode.split('') as DamagedBarcode;
+  const damagedBarcode = inputBarcode.split('');
   const minInstructionsForInput = minInstructions(damagedBarcode);
   if (minInstructionsForInput === undefined) {
     throw new Error('Failed to find minimum instructions for input: ' + inputBarcode);
