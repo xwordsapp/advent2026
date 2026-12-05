@@ -117,4 +117,33 @@ function part1(input: string) {
   return reachableNumbers.values().reduce((a, b) => a + b, 0);
 }
 
-console.log('part 1:', part1(input));
+function part2(input: string) {
+  const buttons = input.split(" ").map(parseButton);
+  let value = 0;
+  const reachableNumbers = new Set<number>();
+  const unsearchedValues = new Set<number>();
+
+  reachableNumbers.add(value);
+  unsearchedValues.add(value);
+
+  while (true) {
+    if (unsearchedValues.size === 0) {
+      break;
+    }
+    let value = unsearchedValues.values().toArray()[0];
+    const newValues = buttons
+      .map((button) => applyButton(button, value))
+      .filter((x) => x.toString().length <= 4)
+      .filter((x) => !reachableNumbers.has(x));
+    newValues.forEach((newValue) => {
+      unsearchedValues.add(newValue);
+      reachableNumbers.add(newValue);
+    });
+    unsearchedValues.delete(value);
+  }
+
+  return reachableNumbers.values().reduce((a, b) => a + b, 0);
+}
+
+console.log("part 1:", part1(input));
+console.log("part 2:", part2(input));
