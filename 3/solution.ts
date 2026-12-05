@@ -1,24 +1,34 @@
-import fs from 'node:fs';
-import path from 'node:path';
+import fs from "node:fs";
+import path from "node:path";
 
-const file = fs.readFileSync(path.join(__dirname, "data.txt"), "utf-8");
-const rows = file.split('\n').filter(x => x.trim() !== '');
+const file = fs.readFileSync(path.join(import.meta.dirname, "data.txt"), "utf-8");
+const rows = file.split("\n").filter((x) => x.trim() !== "");
 
-const map = rows.map(row => row.split(''));
+const map = rows.map((row) => row.split(""));
 
 function isSquare(map: string[][], x: number, y: number, size: number) {
   try {
-    return map[y][x] === '#' && map[y][x + size - 1] === '#' && map[y + size - 1][x] === '#' && map[y + size - 1][x + size - 1] === '#';
+    return (
+      map[y][x] === "#" &&
+      map[y][x + size - 1] === "#" &&
+      map[y + size - 1][x] === "#" &&
+      map[y + size - 1][x + size - 1] === "#"
+    );
   } catch {}
 }
 
 function countRotatedSquares(map: string[][], x: number, y: number, size: number) {
   let squares = 0;
-  if (map[y]?.[x] !== '#') return 0;
+  if (map[y]?.[x] !== "#") return 0;
   if (isSquare(map, x, y, size)) squares++;
   for (let rotation = 1; rotation < size; rotation++) {
     try {
-      if (map[y][x] === '#' && map[y + rotation][x + size - rotation] === '#' && map[y + size][x + size - 2 * rotation] === '#' && map[y + size - rotation][x - rotation] === '#') {
+      if (
+        map[y][x] === "#" &&
+        map[y + rotation][x + size - rotation] === "#" &&
+        map[y + size][x + size - 2 * rotation] === "#" &&
+        map[y + size - rotation][x - rotation] === "#"
+      ) {
         squares++;
       }
     } catch {}
@@ -54,5 +64,5 @@ function part2(map: string[][]) {
   return squareCount;
 }
 
-console.log('part1:', part1(map));
-console.log('part2:', part2(map));
+console.log("part1:", part1(map));
+console.log("part2:", part2(map));

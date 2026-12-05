@@ -1,13 +1,13 @@
-import fs from 'node:fs';
-import path from 'node:path';
+import fs from "node:fs";
+import path from "node:path";
 
-const file = fs.readFileSync(path.join(__dirname, "data.txt"), "utf-8");
-const input = file.split('').filter(x => x.trim() !== '');
+const file = fs.readFileSync(path.join(import.meta.dirname, "data.txt"), "utf-8");
+const input = file.split("").filter((x) => x.trim() !== "");
 
-const map = 'roygbv'.split('');
+const map = "roygbv".split("");
 
 function distance(position: number, targetIndex: number) {
-  return ((((targetIndex - position) % map.length) + map.length) % map.length) || map.length;
+  return (((targetIndex - position) % map.length) + map.length) % map.length || map.length;
 }
 
 let position = 0;
@@ -18,7 +18,7 @@ for (const target of input) {
   position = targetIndex;
 }
 
-console.log('part 1:', totalDistance);
+console.log("part 1:", totalDistance);
 
 function rankedMoves(index: number) {
   return map.toSorted((a, b) => {
@@ -43,4 +43,4 @@ while (input.length !== 0) {
   }
 }
 
-console.log('part 2:', totalDistance);
+console.log("part 2:", totalDistance);
